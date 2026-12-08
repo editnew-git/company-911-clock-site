@@ -1,0 +1,17 @@
+---
+import { getCollection, render } from 'astro:content';
+import site from '../../site.config.json';
+import Article from '../layouts/Article.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('news', ({ data }) => !data.draft);
+  return entries.map(entry => ({
+    params: { presslyArticle: (site.routePrefix + entry.data.slug).slice(1) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Article story={entry.data}><span hidden data-pressly-article={entry.data.slug}></span><Content /></Article>

@@ -1,0 +1,16 @@
+---
+import site from '../../site.config.json';
+const { story } = Astro.props;
+---
+<!doctype html>
+<html lang={site.language}>
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{story.title}</title></head>
+  <body>
+    <main><article>
+      <h1>{story.title}</h1>
+      {story.subheadline && <p>{story.subheadline}</p>}
+      {story.image && story.image !== '/images/news/placeholder.jpg' && <img src={story.image} alt="" />}
+      <slot />
+    </article></main>
+  </body>
+</html>
