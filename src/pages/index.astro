@@ -2,7 +2,16 @@
 import site from '../../site.config.json';
 
 const campaignUrl = 'https://iframe.wwds.co/?campId=14555';
-const videoUrl = 'https://www.youtube.com/watch?v=ZWUKp-FZr_E';
+const videos = [
+  {
+    id: 'ZWUKp-FZr_E',
+    title: 'Supporting campaign video on YouTube',
+  },
+  {
+    id: '7CBKmPeyxLI',
+    title: 'Additional supporting campaign video on YouTube',
+  },
+];
 ---
 <!doctype html>
 <html lang={site.language}>
@@ -295,29 +304,23 @@ const videoUrl = 'https://www.youtube.com/watch?v=ZWUKp-FZr_E';
           <h2 id="video-title">Watch the videos</h2>
         </div>
         <div class="video-list">
-          <div class="video-shell">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/ZWUKp-FZr_E"
-              title="Supporting campaign video on YouTube"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
-          <div class="video-shell">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/ZWUKp-FZr_E"
-              title="New supporting campaign video on YouTube"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
+          {videos.map((video) => (
+            <div class="video-shell">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+                title={video.title}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+          ))}
         </div>
         <p class="video-link">
-          <a href={videoUrl} target="_blank" rel="noopener noreferrer">Watch the supplied video on YouTube</a>
+          <a href="https://www.youtube.com/watch?v=ZWUKp-FZr_E" target="_blank" rel="noopener noreferrer">Watch the first video on YouTube</a>
+          {' · '}
+          <a href="https://www.youtube.com/watch?v=7CBKmPeyxLI" target="_blank" rel="noopener noreferrer">Watch the second video on YouTube</a>
         </p>
       </section>
     </main>
