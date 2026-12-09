@@ -1,0 +1,20 @@
+{
+  "members": {
+    "911clock-campaign-update-device-testing-expands": 3,
+    "911clock-campaign-update-cross-border-alert-test-demonstrated": 5
+  },
+  "links": {
+    "911Clock": "/campaign-updates/tags/911clock/",
+    "Campaign Update": "/campaign-updates/tags/campaign-update/",
+    "Public Safety": "/campaign-updates/tags/public-safety/",
+    "Emergency Response": "/campaign-updates/tags/emergency-response/",
+    "911 Reform": "/campaign-updates/tags/911-reform/",
+    "Fundraising": "/campaign-updates/tags/fundraising/",
+    "Community Support": "/campaign-updates/tags/community-support/",
+    "Campaign Milestone": "/campaign-updates/tags/campaign-milestone/",
+    "Advocacy": "/campaign-updates/tags/advocacy/",
+    "Transparency": "/campaign-updates/tags/transparency/",
+    "GoFundMe": "/campaign-updates/tags/gofundme/"
+  },
+  "prefix": "/"
+}

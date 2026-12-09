@@ -1,0 +1,13 @@
+---
+import site from '../../site.config.json';
+import campaign from '../data/pressly-campaign.json';
+import css from '../styles/pressly-campaign.css?url&no-inline';
+const {story}=Astro.props;
+---
+{(!story || Object.hasOwn(campaign.members,story.slug)) && <>
+  <link rel="stylesheet" href={css} data-pressly-campaign-style />
+  <nav class="campaign-nav" aria-label="Campaign navigation">
+    <a href="/">{site.siteName}</a>
+    <a href="/campaign-updates/">Campaign Updates</a>
+  </nav>
+</>}

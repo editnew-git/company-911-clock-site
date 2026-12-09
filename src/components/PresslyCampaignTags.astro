@@ -1,0 +1,7 @@
+---
+import campaign from '../data/pressly-campaign.json';
+const {story}=Astro.props;
+const tags=Object.hasOwn(campaign.members,story.slug)?story.tags.filter(tag=>Object.hasOwn(campaign.links,tag)).slice(0,campaign.members[story.slug]):[];
+---
+{tags.length>0 && <nav aria-label="Article tags" class="article-tags"><ul>{tags.map(tag=><li><a href={campaign.links[tag]}>{tag}</a></li>)}</ul></nav>}
+<style>.article-tags ul{display:flex;gap:.5rem;flex-wrap:wrap;padding:0;list-style:none}.article-tags a{display:inline-block;padding:.25em .7em;border:1px solid currentColor;border-radius:1em}</style>
