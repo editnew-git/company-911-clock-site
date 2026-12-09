@@ -2,8 +2,8 @@
 title: "911Clock Campaign Update: Device Testing Expands"
 date: "2026-12-08"
 slug: "911clock-campaign-update-device-testing-expands"
-image: "/images/news/placeholder.jpg"
-tags: ["COMPANY911CLOCK", "911Clock campaign update", "product testing", "device compatibility"]
+image: "/images/news/911clock-campaign-update-device-testing-expands.png"
+tags: ["911Clock", "Campaign Update", "Campaign Milestone", "COMPANY911CLOCK", "911Clock campaign update", "product testing", "device compatibility"]
 draft: false
 ---
 
