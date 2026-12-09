@@ -2,8 +2,8 @@
 title: "911Clock Campaign Update: Cross-Border Alert Test Demonstrated"
 date: "2026-12-08"
 slug: "911clock-campaign-update-cross-border-alert-test-demonstrated"
-image: "/images/news/placeholder.jpg"
-tags: ["COMPANY911CLOCK", "campaign update", "classroom emergency alerts", "school safety technology"]
+image: "/images/news/911clock-campaign-update-cross-border-alert-test-demonstrated.png"
+tags: ["911Clock", "Campaign Update", "Emergency Response", "Public Safety", "Campaign Milestone", "COMPANY911CLOCK", "classroom emergency alerts", "school safety technology"]
 draft: false
 ---
 
