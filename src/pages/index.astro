@@ -1,17 +1,16 @@
 ---
+import { getCollection } from 'astro:content';
 import site from '../../site.config.json';
+import campaign from '../data/pressly-campaign.json';
 
 const campaignUrl = 'https://iframe.wwds.co/?campId=14555';
 const videos = [
-  {
-    id: 'ZWUKp-FZr_E',
-    title: 'Supporting campaign video on YouTube',
-  },
-  {
-    id: '7CBKmPeyxLI',
-    title: 'Additional supporting campaign video on YouTube',
-  },
+  { id: 'ZWUKp-FZr_E', title: 'Supporting campaign video on YouTube', href: 'https://www.youtube.com/watch?v=ZWUKp-FZr_E', linkText: 'Watch the first video on YouTube' },
+  { id: '7CBKmPeyxLI', title: 'Additional supporting campaign video on YouTube', href: 'https://www.youtube.com/watch?v=7CBKmPeyxLI', linkText: 'Watch the second video on YouTube' },
 ];
+const updates = (await getCollection('news', ({ data }) =>
+  !data.draft && Object.hasOwn(campaign.members, data.slug)
+)).sort((a, b) => b.data.date.localeCompare(a.data.date));
 ---
 <!doctype html>
 <html lang={site.language}>
@@ -22,315 +21,74 @@ const videos = [
     <meta name="theme-color" content="#f5f2ec" />
     <title>Support the Campaign | {site.siteName}</title>
     <style>
-      :root {
-        color-scheme: light;
-        --ink: #202a2b;
-        --muted: #5c6767;
-        --paper: #f5f2ec;
-        --surface: #fffdf9;
-        --line: #d8d4cb;
-        --accent: #194f52;
-        --accent-hover: #123d3f;
-        --focus: #ad6a19;
-      }
-
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        color: var(--ink);
-        background: var(--paper);
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        line-height: 1.6;
-      }
-      img, iframe { display: block; max-width: 100%; }
-      a { color: var(--accent); }
-      a:focus-visible, iframe:focus-visible {
-        outline: 3px solid var(--focus);
-        outline-offset: 4px;
-      }
-      .skip-link {
-        position: fixed;
-        top: .75rem;
-        left: .75rem;
-        z-index: 20;
-        padding: .65rem .9rem;
-        color: white;
-        background: var(--ink);
-        border-radius: .25rem;
-        transform: translateY(-160%);
-      }
-      .skip-link:focus { transform: translateY(0); }
-      .site-header {
-        border-bottom: 1px solid var(--line);
-        background: rgba(255, 253, 249, .92);
-      }
-      .header-inner, main, .footer-inner {
-        width: min(1120px, calc(100% - 2rem));
-        margin-inline: auto;
-      }
-      .header-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        min-height: 4.5rem;
-        gap: 1rem;
-      }
-      .brand {
-        color: var(--ink);
-        font-weight: 750;
-        letter-spacing: .02em;
-        text-decoration: none;
-      }
-      .header-link {
-        font-size: .95rem;
-        font-weight: 700;
-        text-underline-offset: .2em;
-      }
-      .intro {
-        max-width: 760px;
-        padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(2.5rem, 6vw, 4.5rem);
-      }
-      .eyebrow {
-        margin: 0 0 .7rem;
-        color: var(--accent);
-        font-size: .78rem;
-        font-weight: 800;
-        letter-spacing: .14em;
-        text-transform: uppercase;
-      }
-      h1, h2 {
-        margin-top: 0;
-        font-family: Georgia, "Times New Roman", serif;
-        line-height: 1.12;
-        text-wrap: balance;
-      }
-      h1 {
-        max-width: 720px;
-        margin-bottom: 1.25rem;
-        font-size: clamp(2.45rem, 7vw, 5.4rem);
-        font-weight: 500;
-        letter-spacing: -.035em;
-      }
-      h2 {
-        margin-bottom: .75rem;
-        font-size: clamp(1.75rem, 4vw, 2.75rem);
-        font-weight: 500;
-      }
-      .lede {
-        max-width: 660px;
-        margin: 0;
-        color: var(--muted);
-        font-size: clamp(1.08rem, 2vw, 1.3rem);
-      }
-      .campaign-section { padding-bottom: clamp(4rem, 9vw, 7rem); }
-      .campaign-card {
-        overflow: hidden;
-        border: 1px solid var(--line);
-        border-radius: .75rem;
-        background: var(--surface);
-        box-shadow: 0 16px 45px rgba(32, 42, 43, .08);
-      }
-      .campaign-heading {
-        padding: clamp(1.25rem, 4vw, 2.25rem);
-        border-bottom: 1px solid var(--line);
-      }
-      .campaign-heading p {
-        max-width: 720px;
-        margin: 0;
-        color: var(--muted);
-      }
-      .campaign-frame {
-        width: 100%;
-        min-height: 780px;
-        border: 0;
-        background: white;
-      }
-      .campaign-actions {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 1.15rem;
-        border-top: 1px solid var(--line);
-      }
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 3rem;
-        padding: .75rem 1.15rem;
-        color: white;
-        background: var(--accent);
-        border-radius: .3rem;
-        font-weight: 800;
-        text-align: center;
-        text-decoration: none;
-      }
-      .button:hover { background: var(--accent-hover); }
-      .supporting-section {
-        padding: clamp(3.5rem, 8vw, 6rem) 0;
-        border-top: 1px solid var(--line);
-      }
-      .section-intro {
-        max-width: 700px;
-        margin-bottom: 2rem;
-      }
-      .section-intro p {
-        margin: 0;
-        color: var(--muted);
-      }
-      .image-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.25rem;
-      }
-      figure { margin: 0; }
-      .documentary-image {
-        width: 100%;
-        height: auto;
-        border: 1px solid var(--line);
-        border-radius: .5rem;
-        background: var(--surface);
-      }
-      figcaption {
-        padding-top: .65rem;
-        color: var(--muted);
-        font-size: .9rem;
-      }
-      .video-list {
-        display: grid;
-        gap: 1.25rem;
-      }
-      .video-shell {
-        overflow: hidden;
-        position: relative;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        border: 1px solid var(--line);
-        border-radius: .6rem;
-        background: #172020;
-        box-shadow: 0 16px 45px rgba(32, 42, 43, .08);
-      }
-      .video-shell iframe {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        border: 0;
-      }
-      .video-link {
-        margin: .85rem 0 0;
-        color: var(--muted);
-        font-size: .9rem;
-      }
-      footer {
-        padding: 2.25rem 0;
-        color: var(--muted);
-        border-top: 1px solid var(--line);
-        background: var(--surface);
-        font-size: .9rem;
-      }
-      .footer-inner p { margin: 0; }
-
-      @media (max-width: 680px) {
-        .header-inner { min-height: 4rem; }
-        .campaign-frame { min-height: 680px; }
-        .image-grid { grid-template-columns: 1fr; }
-        .button { width: 100%; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-      }
+      :root{color-scheme:light;--ink:#202a2b;--muted:#5c6767;--paper:#f5f2ec;--surface:#fffdf9;--line:#d8d4cb;--accent:#194f52;--accent-hover:#123d3f;--focus:#ad6a19}
+      *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}img,iframe{display:block;max-width:100%}a{color:var(--accent)}a:focus-visible,iframe:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+      .skip-link{position:fixed;top:.75rem;left:.75rem;z-index:20;padding:.65rem .9rem;color:#fff;background:var(--ink);border-radius:.25rem;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}
+      .site-header{border-bottom:1px solid var(--line);background:rgba(255,253,249,.92)}.header-inner,main,.footer-inner{width:min(1120px,calc(100% - 2rem));margin-inline:auto}.header-inner{display:flex;align-items:center;justify-content:space-between;min-height:4.5rem;gap:1rem}.brand{color:var(--ink);font-weight:750;letter-spacing:.02em;text-decoration:none}.header-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.6rem 1.25rem}.header-link{font-size:.95rem;font-weight:700;text-underline-offset:.2em}
+      .intro{max-width:760px;padding:clamp(3.5rem,9vw,7rem) 0 clamp(2.5rem,6vw,4.5rem)}.eyebrow{margin:0 0 .7rem;color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}h1,h2,h3{margin-top:0;font-family:Georgia,"Times New Roman",serif;line-height:1.12;text-wrap:balance}h1{max-width:720px;margin-bottom:1.25rem;font-size:clamp(2.45rem,7vw,5.4rem);font-weight:500;letter-spacing:-.035em}h2{margin-bottom:.75rem;font-size:clamp(1.75rem,4vw,2.75rem);font-weight:500}.lede{max-width:660px;margin:0;color:var(--muted);font-size:clamp(1.08rem,2vw,1.3rem)}
+      .campaign-section{padding-bottom:clamp(4rem,9vw,7rem)}.campaign-card{overflow:hidden;border:1px solid var(--line);border-radius:.75rem;background:var(--surface);box-shadow:0 16px 45px rgba(32,42,43,.08)}.campaign-heading{padding:clamp(1.25rem,4vw,2.25rem);border-bottom:1px solid var(--line)}.campaign-heading p,.section-intro p{max-width:720px;margin:0;color:var(--muted)}.campaign-frame{width:100%;min-height:780px;border:0;background:#fff}.campaign-actions{display:flex;justify-content:center;padding:1.15rem;border-top:1px solid var(--line)}
+      .button{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.75rem 1.15rem;color:#fff;background:var(--accent);border-radius:.3rem;font-weight:800;text-align:center;text-decoration:none}.button:hover{background:var(--accent-hover)}
+      .updates-section{padding:clamp(4rem,9vw,7rem) 0;border-top:1px solid var(--line)}.updates-heading{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:2rem}.updates-heading .section-intro{margin:0}.updates-heading h2{font-size:clamp(2rem,5vw,3.4rem)}.all-updates{flex:none;font-weight:800;text-underline-offset:.2em}.updates-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,1.75rem)}.update-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:.75rem;background:var(--surface);box-shadow:0 12px 32px rgba(32,42,43,.07)}.update-cover-link{display:block;aspect-ratio:16/8.5;background:#e5e1d9}.update-cover{width:100%;height:100%;object-fit:cover}.update-body{display:flex;flex:1;min-width:0;flex-direction:column;padding:clamp(1.2rem,3vw,1.75rem)}.update-title{margin:0 0 .65rem;font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:500}.update-title a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:.18em}.update-summary{margin:0 0 1rem;color:var(--muted);font-size:.98rem;line-height:1.55}.update-tags{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:auto 0 0;list-style:none}.update-tags a{display:inline-block;padding:.18rem .55rem;border:1px solid var(--line);border-radius:999px;font-size:.72rem;font-weight:700;line-height:1.35;text-decoration:none}.update-tags a:hover{border-color:var(--accent)}
+      .materials-section{padding:clamp(3rem,7vw,5rem) 0;border-top:1px solid var(--line)}.materials-row{display:grid;grid-template-columns:minmax(12rem,.42fr) minmax(0,1.58fr);align-items:start;gap:clamp(1.5rem,5vw,4rem)}.materials-intro{padding-top:.25rem}.materials-intro .eyebrow{margin-bottom:.45rem}.materials-intro h2{margin:0;font-size:clamp(1.45rem,3vw,2rem)}.image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,1.5rem)}.image-grid figure{position:relative;overflow:hidden;aspect-ratio:4/3;margin:0;border:1px solid var(--line);border-radius:.65rem;background:var(--surface);box-shadow:0 10px 26px rgba(32,42,43,.07)}.documentary-image{width:100%;height:100%;object-fit:cover;transition:transform .25s ease}.image-grid figure:hover .documentary-image{transform:scale(1.015)}
+      .video-section{padding:clamp(3.5rem,8vw,6rem) 0;border-top:1px solid var(--line)}.video-section .section-intro{max-width:700px;margin-bottom:2rem}.video-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}.video-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:.65rem;background:var(--surface);box-shadow:0 12px 32px rgba(32,42,43,.06)}.video-shell{position:relative;width:100%;aspect-ratio:16/9;background:#172020}.video-shell iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.video-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:1rem}.video-body h3{margin:0 0 1rem;font-size:1.15rem;font-weight:500}.video-link{display:inline-flex;align-items:center;justify-content:center;min-height:2.7rem;margin-top:auto;padding:.6rem .85rem;border:1px solid var(--accent);border-radius:.3rem;font-size:.88rem;font-weight:750;line-height:1.3;text-decoration:none}.video-link:hover{color:#fff;background:var(--accent)}
+      footer{padding:2.25rem 0;color:var(--muted);border-top:1px solid var(--line);background:var(--surface);font-size:.9rem}.footer-inner p{margin:0}
+      @media(max-width:760px){.updates-grid,.video-list{grid-template-columns:1fr}.materials-row{grid-template-columns:1fr}.materials-intro{max-width:34rem}.image-grid{max-width:48rem}}
+      @media(max-width:680px){.header-inner{min-height:4rem;align-items:flex-start;padding-block:.85rem}.header-links{gap:.35rem .8rem}.campaign-frame{min-height:680px}.updates-heading{align-items:flex-start;flex-direction:column;gap:.75rem}.button{width:100%}.image-grid{grid-template-columns:1fr}.image-grid figure{aspect-ratio:16/10}}
+      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.documentary-image{transition:none}.image-grid figure:hover .documentary-image{transform:none}}
     </style>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to campaign</a>
-
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="/" aria-label={`${site.siteName} home`}>{site.siteName}</a>
-        <a class="header-link" href="#campaign">Support the campaign</a>
-      <!-- Pressly campaign navigation -->
-<a class="header-link" href="/campaign-updates/">Campaign Updates</a>
-</div>
-    </header>
+    <header class="site-header"><div class="header-inner">
+      <a class="brand" href="/" aria-label={`${site.siteName} home`}>{site.siteName}</a>
+      <nav class="header-links" aria-label="Primary navigation"><a class="header-link" href="#campaign">Support the campaign</a><a class="header-link" href="/campaign-updates/">Campaign Updates</a></nav>
+    </div></header>
 
     <main id="main-content">
-      <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">A community in support</p>
-        <h1 id="page-title">Help support those affected</h1>
-        <p class="lede">This page provides a direct path to the campaign following the recent school shooting. The campaign is associated with the I Love U Guys Foundation.</p>
+      <section class="intro" aria-labelledby="page-title"><p class="eyebrow">A community in support</p><h1 id="page-title">Help support those affected</h1><p class="lede">This page provides a direct path to the campaign following the recent school shooting. The campaign is associated with the I Love U Guys Foundation.</p></section>
+
+      <section id="campaign" class="campaign-section" aria-labelledby="campaign-title"><div class="campaign-card">
+        <div class="campaign-heading"><p class="eyebrow">Campaign</p><h2 id="campaign-title">I Love U Guys Foundation</h2><p>View the campaign details and available contribution options in the embedded fundraiser below.</p></div>
+        <iframe class="campaign-frame" src={campaignUrl} title="Fundraising campaign associated with the I Love U Guys Foundation" loading="eager" allow="payment"></iframe>
+        <div class="campaign-actions"><a class="button" href={campaignUrl} target="_blank" rel="noopener noreferrer">Open the fundraiser in a new window</a></div>
+      </div></section>
+
+      <section class="updates-section" aria-labelledby="updates-title">
+        <div class="updates-heading"><div class="section-intro"><p class="eyebrow">Latest stories</p><h2 id="updates-title">Campaign Updates</h2><p>Follow testing, milestones, and other news from the campaign.</p></div><a class="all-updates" href="/campaign-updates/">View all updates</a></div>
+        <div class="updates-grid">
+          {updates.map(({ data }) => {
+            const tags = data.tags.filter((tag) => Object.hasOwn(campaign.links, tag)).slice(0, campaign.members[data.slug]);
+            const summary = data.excerpt || data.subheadline;
+            const href = `${campaign.prefix}${data.slug}/`;
+            return <article class="update-card">
+              {data.image && data.image !== '/images/news/placeholder.jpg' && <a class="update-cover-link" href={href} tabindex="-1" aria-hidden="true"><img class="update-cover" src={data.image} alt="" loading="lazy" decoding="async" /></a>}
+              <div class="update-body"><h3 class="update-title"><a href={href}>{data.title}</a></h3>{summary && <p class="update-summary">{summary}</p>}{tags.length > 0 && <ul class="update-tags" aria-label="Tags">{tags.map((tag) => <li><a href={campaign.links[tag]}>{tag}</a></li>)}</ul>}</div>
+            </article>;
+          })}
+        </div>
       </section>
 
-      <section id="campaign" class="campaign-section" aria-labelledby="campaign-title">
-        <div class="campaign-card">
-          <div class="campaign-heading">
-            <p class="eyebrow">Campaign</p>
-            <h2 id="campaign-title">I Love U Guys Foundation</h2>
-            <p>View the campaign details and available contribution options in the embedded fundraiser below.</p>
+      <aside class="materials-section" aria-labelledby="images-title">
+        <div class="materials-row">
+          <div class="materials-intro"><p class="eyebrow">Supporting materials</p><h2 id="images-title">Campaign images</h2></div>
+          <div class="image-grid">
+            <figure><img class="documentary-image" src="/images/site/6f8443c3aeda386948c419e2bcb6b0c8b208575a4f495edeb3bb1556446901d2.png" alt="Campaign-related image supplied by staff" loading="lazy" decoding="async" /></figure>
+            <figure><img class="documentary-image" src="/images/site/94844f1a6aa4f1603ac8378c60e35bcbc135b2579344d9e7c8bfcd4c3c3a5461.png" alt="Campaign-related image supplied by staff" loading="lazy" decoding="async" /></figure>
           </div>
-          <iframe
-            class="campaign-frame"
-            src={campaignUrl}
-            title="Fundraising campaign associated with the I Love U Guys Foundation"
-            loading="eager"
-            allow="payment"
-          ></iframe>
-          <div class="campaign-actions">
-            <a class="button" href={campaignUrl} target="_blank" rel="noopener noreferrer">Open the fundraiser in a new window</a>
-          </div>
         </div>
-      </section>
+      </aside>
 
-      <section class="supporting-section" aria-labelledby="images-title">
-        <div class="section-intro">
-          <p class="eyebrow">Supporting materials</p>
-          <h2 id="images-title">Campaign images</h2>
-          <p>Images supplied by staff in connection with this campaign.</p>
-        </div>
-        <div class="image-grid">
-          <figure>
-            <img class="documentary-image" src="/images/site/6f8443c3aeda386948c419e2bcb6b0c8b208575a4f495edeb3bb1556446901d2.png" alt="Campaign-related image supplied by staff" loading="lazy" />
-            <figcaption>Image supplied in connection with the campaign.</figcaption>
-          </figure>
-          <figure>
-            <img class="documentary-image" src="/images/site/94844f1a6aa4f1603ac8378c60e35bcbc135b2579344d9e7c8bfcd4c3c3a5461.png" alt="Campaign-related image supplied by staff" loading="lazy" />
-            <figcaption>Image supplied in connection with the campaign.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="supporting-section" aria-labelledby="video-title">
-        <div class="section-intro">
-          <p class="eyebrow">Supporting video</p>
-          <h2 id="video-title">Watch the videos</h2>
-        </div>
+      <section class="video-section" aria-labelledby="video-title">
+        <div class="section-intro"><p class="eyebrow">Supporting video</p><h2 id="video-title">Watch the videos</h2></div>
         <div class="video-list">
-          {videos.map((video) => (
-            <div class="video-shell">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${video.id}`}
-                title={video.title}
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-              ></iframe>
-            </div>
-          ))}
+          {videos.map((video) => <article class="video-card">
+            <div class="video-shell"><iframe src={`https://www.youtube-nocookie.com/embed/${video.id}`} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+            <div class="video-body"><h3>{video.title}</h3><a class="video-link" href={video.href} target="_blank" rel="noopener noreferrer">{video.linkText}</a></div>
+          </article>)}
         </div>
-        <p class="video-link">
-          <a href="https://www.youtube.com/watch?v=ZWUKp-FZr_E" target="_blank" rel="noopener noreferrer">Watch the first video on YouTube</a>
-          {' · '}
-          <a href="https://www.youtube.com/watch?v=7CBKmPeyxLI" target="_blank" rel="noopener noreferrer">Watch the second video on YouTube</a>
-        </p>
       </section>
     </main>
 
-    <footer>
-      <div class="footer-inner">
-        <p>{site.siteName} · Campaign associated with the I Love U Guys Foundation</p>
-      </div>
-    </footer>
+    <footer><div class="footer-inner"><p>{site.siteName} · Campaign associated with the I Love U Guys Foundation</p></div></footer>
   </body>
 </html>
