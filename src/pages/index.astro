@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 import site from '../../site.config.json';
 import campaign from '../data/pressly-campaign.json';
 
-const campaignUrl = 'https://iframe.wwds.co/?campId=14555';
+const campaignUrl = 'https://gofund.me/fc2f4280f';
+const campaignEmbedUrl = 'https://iframe.wwds.co/?campId=14555';
 const videos = [
   { id: 'ZWUKp-FZr_E', title: 'Supporting campaign video on YouTube', href: 'https://www.youtube.com/watch?v=ZWUKp-FZr_E', linkText: 'Watch the first video on YouTube' },
   { id: '7CBKmPeyxLI', title: 'Additional supporting campaign video on YouTube', href: 'https://www.youtube.com/watch?v=7CBKmPeyxLI', linkText: 'Watch the second video on YouTube' },
@@ -28,11 +29,11 @@ const updates = (await getCollection('news', ({ data }) =>
   <a class="skip-link" href="#main-content">Skip to campaign</a>
   <header class="site-header"><div class="header-inner">
     <a class="brand" href="/" aria-label={`${site.siteName} home`}>{site.siteName}</a>
-    <nav class="header-links" aria-label="Primary navigation"><a class="header-link" href="#campaign">Support the campaign</a><a class="header-link" href="/campaign-updates/">Campaign Updates</a></nav>
+    <nav class="header-links" aria-label="Primary navigation"><a class="header-link" href={campaignUrl} target="_blank" rel="noopener noreferrer">Support the campaign</a><a class="header-link" href="/campaign-updates/">Campaign Updates</a></nav>
   </div></header>
   <main id="main-content">
     <section class="intro" aria-labelledby="page-title"><p class="eyebrow">A community in support</p><h1 id="page-title">Help support those affected</h1><p class="lede">This page provides a direct path to the campaign following the recent school shooting. The campaign is associated with the I Love U Guys Foundation.</p></section>
-    <section id="campaign" class="campaign-section" aria-labelledby="campaign-title"><div class="campaign-card"><div class="campaign-heading"><p class="eyebrow">Campaign</p><h2 id="campaign-title">I Love U Guys Foundation</h2><p>View the campaign details and available contribution options in the embedded fundraiser below.</p></div><iframe class="campaign-frame" src={campaignUrl} title="Fundraising campaign associated with the I Love U Guys Foundation" loading="eager" allow="payment"></iframe><div class="campaign-actions"><a class="button" href={campaignUrl} target="_blank" rel="noopener noreferrer">Open the fundraiser in a new window</a></div></div></section>
+    <section id="campaign" class="campaign-section" aria-labelledby="campaign-title"><div class="campaign-card"><div class="campaign-heading"><p class="eyebrow">Campaign</p><h2 id="campaign-title">I Love U Guys Foundation</h2><p>View the campaign details and available contribution options in the embedded fundraiser below.</p></div><iframe class="campaign-frame" src={campaignEmbedUrl} title="Fundraising campaign associated with the I Love U Guys Foundation" loading="eager" allow="payment"></iframe><div class="campaign-actions"><a class="button" href={campaignUrl} target="_blank" rel="noopener noreferrer">Open the fundraiser in a new window</a></div></div></section>
     <section class="updates-section" aria-labelledby="updates-title">
       <div class="updates-heading"><div class="section-intro"><p class="eyebrow">Latest stories</p><h2 id="updates-title">Campaign Updates</h2><p>Follow testing, milestones, and other news from the campaign.</p></div><a class="all-updates" href="/campaign-updates/">View all updates</a></div>
       <div class="updates-grid">{updates.map(({ data }) => {
