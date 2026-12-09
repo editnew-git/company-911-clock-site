@@ -3,23 +3,44 @@ import { getCollection } from 'astro:content';
 import PresslyCampaignNav from '../../../components/PresslyCampaignNav.astro';
 import site from '../../../../site.config.json';
 import campaign from '../../../data/pressly-campaign.json';
-export async function getStaticPaths(){
-  const all=await getCollection('news',({data})=>!data.draft&&Object.hasOwn(campaign.members,data.slug));
-  return Object.entries(campaign.links).flatMap(([title,path])=>{
-    const stories=all.filter(({data})=>data.tags.filter(t=>Object.hasOwn(campaign.links,t)).slice(0,campaign.members[data.slug]).includes(title));
-    return stories.length?[{params:{tag:path.split('/').at(-2)},props:{title,stories}}]:[];
+
+export async function getStaticPaths() {
+  const all = (await getCollection('news', ({ data }) =>
+    !data.draft && data.tags.includes('Campaign Update')
+  )).sort((a, b) => b.data.date.localeCompare(a.data.date));
+
+  return Object.entries(campaign.links).flatMap(([title, path]) => {
+    const stories = all.filter(({ data }) => data.tags.includes(title));
+    return stories.length
+      ? [{ params: { tag: path.split('/').at(-2) }, props: { title, stories } }]
+      : [];
   });
 }
-const {title,stories}=Astro.props;
+
+const { title, stories } = Astro.props;
 ---
-<!doctype html><html lang={site.language}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title} | {site.siteName}</title></head><body><main><section class="campaign-browse">
-  <PresslyCampaignNav />
-  <h1>{title}</h1>
-  <ul class="campaign-stories">{stories.map(({data})=><li>
-    <a href={campaign.prefix+data.slug+'/'}>
-      {data.image && data.image!=='/images/news/placeholder.jpg' && <img class="campaign-card-cover" src={data.image} alt="" loading="lazy" decoding="async" />}
-      {data.title}
-    </a>
-    {data.subheadline && <p>{data.subheadline}</p>}
-  </li>)}</ul>
-</section></main></body></html>
+<!doctype html>
+<html lang={site.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | {site.siteName}</title>
+  </head>
+  <body>
+    <main>
+      <section class="campaign-browse">
+        <PresslyCampaignNav />
+        <h1>{title}</h1>
+        <ul class="campaign-stories">
+          {stories.map(({ data }) => <li>
+            <a href={campaign.prefix + data.slug + '/'}>
+              {data.image && data.image !== '/images/news/placeholder.jpg' && <img class="campaign-card-cover" src={data.image} alt="" loading="lazy" decoding="async" />}
+              {data.title}
+            </a>
+            {data.subheadline && <p>{data.subheadline}</p>}
+          </li>)}
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
