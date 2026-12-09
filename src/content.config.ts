@@ -1,6 +1,11 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const campaignUpdateTags = new Set([
+  'Campaign Update',
+  '911Clock Campaign Update',
+]);
+
 // Pressly/n8n writes this collection. Its internal name and directory are stable.
 const news = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
@@ -17,7 +22,14 @@ const news = defineCollection({
     excerpt: z.string().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
-  }),
+  }).transform(data => ({
+    ...data,
+    // Existing listings use the canonical Campaign Update tag. Normalize the
+    // alternate Pressly tag so both listings automatically include either one.
+    tags: data.tags.some(tag => campaignUpdateTags.has(tag)) && !data.tags.includes('Campaign Update')
+      ? [...data.tags, 'Campaign Update']
+      : data.tags,
+  })),
 });
 
 export const collections = { news };
