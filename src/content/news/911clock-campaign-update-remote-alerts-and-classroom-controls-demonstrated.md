@@ -2,7 +2,7 @@
 title: "911Clock Campaign Update: Remote Alerts and Classroom Controls Demonstrated"
 date: "2026-12-09"
 slug: "911clock-campaign-update-remote-alerts-and-classroom-controls-demonstrated"
-image: "/images/news/911clock-campaign-update-remote-alerts-and-classroom-controls-demonstrated.png"
+image: "/images/news/911clock-campaign-update-remote-alerts-and-classroom-controls-demonstrated.jpg"
 tags: ["COMPANY911CLOCK", "911Clock Campaign Update", "classroom emergency alerts", "school safety technology"]
 draft: false
 ---
