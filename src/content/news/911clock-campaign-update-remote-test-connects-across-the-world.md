@@ -3,7 +3,7 @@ title: "911Clock Campaign Update: Remote Test Connects Across the World"
 date: "2026-12-10"
 slug: "911clock-campaign-update-remote-test-connects-across-the-world"
 image: "/images/news/911clock-campaign-update-remote-test-connects-across-the-world.png"
-tags: ["COMPANY911CLOCK", "campaign update", "remote usability test", "school alert system"]
+tags: ["COMPANY911CLOCK", "Campaign Update", "remote usability test", "school alert system"]
 draft: false
 ---
 
