@@ -9,6 +9,7 @@ const relationshipStatement = 'The 911 clock utilizes the Standard Response Prot
 const videos = [
   { id: 'ZWUKp-FZr_E', title: 'Supporting campaign video on YouTube', href: 'https://www.youtube.com/watch?v=ZWUKp-FZr_E', linkText: 'Watch the first video on YouTube' },
   { id: '7CBKmPeyxLI', title: 'Additional supporting campaign video on YouTube', href: 'https://www.youtube.com/watch?v=7CBKmPeyxLI', linkText: 'Watch the second video on YouTube' },
+  { id: 'FtREnoCKHH0', title: 'Additional supporting campaign video on YouTube', href: 'https://www.youtube.com/watch?v=FtREnoCKHH0', linkText: 'Watch the third video on YouTube' },
 ];
 const updates = (await getCollection('news', ({ data }) =>
   !data.draft && data.tags.includes('Campaign Update')
