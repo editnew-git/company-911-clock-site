@@ -1,12 +1,12 @@
 :root {
-  --campaign-paper: #f6f7f8;
-  --campaign-surface: #fff;
-  --campaign-ink: #222a31;
-  --campaign-muted: #505d67;
-  --campaign-line: #cdd3d8;
-  --campaign-accent: #245275;
-  --campaign-body: system-ui, sans-serif;
-  --campaign-heading: Georgia, serif;
+  --campaign-paper: #f5f2ec;
+  --campaign-surface: #fffdf9;
+  --campaign-ink: #202a2b;
+  --campaign-muted: #5c6767;
+  --campaign-line: #d8d4cb;
+  --campaign-accent: #194f52;
+  --campaign-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --campaign-heading: Georgia, "Times New Roman", serif;
 }
 body:has(.campaign-nav) {
   margin: 0;
@@ -28,6 +28,9 @@ body:has(.campaign-nav) {
   border-block-end: 1px solid var(--campaign-line);
   font-weight: 650;
 }
+.campaign-nav a:first-child {
+  flex: 1 1 18rem;
+}
 .campaign-nav a, .campaign-browse a, article:has(.campaign-nav) a {
   color: var(--campaign-accent);
   text-underline-offset: .2em;
@@ -40,7 +43,7 @@ body:has(.campaign-nav) {
   width: min(70rem, calc(100% - 2rem));
   padding-block-end: clamp(3rem, 8vw, 6rem);
 }
-.campaign-browse h1, article:has(.campaign-nav) h1 {
+.campaign-browse h1 {
   margin-block: clamp(1.75rem, 5vw, 4rem) 1.5rem;
   max-width: 25ch;
   font: 500 clamp(2.2rem, 5vw, 4.5rem)/1.1 var(--campaign-heading);
@@ -61,9 +64,27 @@ body:has(.campaign-nav) {
 }
 .campaign-stories a { font: 600 clamp(1.25rem, 3vw, 1.75rem)/1.25 var(--campaign-heading); }
 .campaign-stories p { color: var(--campaign-muted); margin-block: .75rem 0; }
+.campaign-stories .campaign-card-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border-radius: .35rem;
+}
 article:has(.campaign-nav) {
-  width: min(48rem, calc(100% - 2rem));
+  width: min(70rem, calc(100% - 2rem));
   padding-block: .5rem 4rem;
+}
+article:has(.campaign-nav) h1 {
+  margin-block: clamp(1.75rem, 5vw, 4rem) 1.5rem;
+  max-width: 25ch;
+  font: 500 clamp(2.2rem, 5vw, 3.5rem)/1.12 var(--campaign-heading);
+  letter-spacing: -.025em;
+}
+article:has(.campaign-nav) > p,
+article:has(.campaign-nav) > :not(.campaign-nav):not(h1):not(.article-tags):not(img):not(video):not(iframe) p {
+  max-width: 65ch;
 }
 article:has(.campaign-nav) :is(img, video, iframe) { max-width: 100%; }
 article:has(.campaign-nav) img { height: auto; }
@@ -71,16 +92,9 @@ article:has(.campaign-nav) iframe { width: 100%; aspect-ratio: 16 / 9; height: a
 article:has(.campaign-nav) :is(h2,h3) { font-family: var(--campaign-heading); line-height: 1.2; }
 article:has(.campaign-nav) .article-tags ul { gap: .5rem; padding: 0; }
 article:has(.campaign-nav) .article-tags a { background: var(--campaign-surface); }
-
-:root {
-  --campaign-paper: #f5f2ec;
-  --campaign-surface: #fffdf9;
-  --campaign-ink: #202a2b;
-  --campaign-muted: #5c6767;
-  --campaign-line: #d8d4cb;
-  --campaign-accent: #194f52;
-  --campaign-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --campaign-heading: Georgia, "Times New Roman", serif;
+@media (max-width: 40rem) {
+  .campaign-nav a:first-child {
+    flex-basis: 100%;
+    overflow-wrap: normal;
+  }
 }
-
-.campaign-stories .campaign-card-cover { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 1rem; border-radius: .35rem; }
