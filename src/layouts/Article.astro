@@ -1,19 +1,6 @@
 ---
-import PresslyCampaignNav from '../components/PresslyCampaignNav.astro';
-import PresslyCampaignTags from '../components/PresslyCampaignTags.astro';
-import site from '../../site.config.json';
+import Shell from './CampaignShell.astro';
+import { tagsFor } from '../lib/pressly-collections.mjs';
 const { story } = Astro.props;
 ---
-<!doctype html>
-<html lang={site.language}>
-  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{story.title}</title></head>
-  <body>
-    <main><article>
-      <PresslyCampaignNav story={story} /><h1>{story.title}</h1>
-      {story.subheadline && <p>{story.subheadline}</p>}
-      {story.image && story.image !== '/images/news/placeholder.jpg' && <img src={story.image} alt="" />}
-      <PresslyCampaignTags story={story} />
-<slot />
-    </article></main>
-  </body>
-</html>
+<Shell title={story.title}><article class="article wrap"><header><a href="/campaign-updates/">← Campaign Updates</a><p class="eyebrow">911 Clock / Campaign recording & updates</p><h1>{story.title}</h1>{story.date && <time datetime={story.date}>{story.date}</time>}{story.subheadline && <p class="lede">{story.subheadline}</p>}</header>{story.image && story.image !== '/images/news/placeholder.jpg' && <img class="article-cover" src={story.image} alt=""/>}<nav class="tags" aria-label="Article tags">{tagsFor(story).map(({label,href}) => <a href={href}>{label}</a>)}</nav><div class="article-body"><slot/></div><aside class="article-support"><h2>Support 911 Clock for Every Classroom</h2><p>The 911 clock utilizes the Standard Response Protocol created by the I Love You Guys Foundation.</p><a class="button" href="https://gofund.me/fc2f4280f">Support the Campaign ↗</a><p><a href="/campaign-updates/">Browse all Campaign Updates →</a></p></aside></article></Shell>

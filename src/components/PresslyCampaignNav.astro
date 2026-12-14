@@ -1,13 +1,7 @@
 ---
 import site from '../../site.config.json';
-import css from '../styles/pressly-campaign.css?url&no-inline';
-const { story } = Astro.props;
-const isCampaignUpdate = !story || story.tags?.includes('Campaign Update');
+import '../styles/pressly-campaign.css';
+const updates = Astro.url.pathname.startsWith('/campaign-updates/');
 ---
-{isCampaignUpdate && <>
-  <link rel="stylesheet" href={css} data-pressly-campaign-style />
-  <nav class="campaign-nav" aria-label="Campaign navigation">
-    <a href="/">{site.siteName}</a>
-    <a href="/campaign-updates/">Campaign Updates</a>
-  </nav>
-</>}
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>{site.siteName}</a><nav class="desktop-nav" aria-label="Primary navigation"><a href="/campaign-updates/" aria-current={updates ? 'page' : undefined}>Campaign Updates</a><a class="button" href="https://gofund.me/fc2f4280f">Support the Campaign ↗</a></nav><details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="/campaign-updates/" aria-current={updates ? 'page' : undefined}>Campaign Updates</a><a href="https://gofund.me/fc2f4280f">Support the Campaign ↗</a></nav></details></div></header>

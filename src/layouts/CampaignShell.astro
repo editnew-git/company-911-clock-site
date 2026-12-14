@@ -1,0 +1,5 @@
+---
+import Nav from '../components/PresslyCampaignNav.astro';
+const { title, description = 'Follow testing, milestones, and other news from the 911 Clock campaign.' } = Astro.props;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#111827"/><meta name="description" content={description}/><title>{title} | 911 Clock</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/></head><body><Nav/><main id="main-content"><slot/></main><footer class="wrap"><a href="/">911 Clock for Every Classroom.</a><p>The 911 clock utilizes the Standard Response Protocol created by the I Love You Guys Foundation.</p><a href="/campaign-updates/">Return to Campaign Updates →</a></footer></body></html>
