@@ -7,9 +7,114 @@ const videos = ['ZWUKp-FZr_E','7CBKmPeyxLI','FtREnoCKHH0'];
 const relationship = 'The 911 clock utilizes the Standard Response Protocol created by the I Love You Guys Foundation.';
 ---
 <Shell title="Support the Campaign">
-<section class="hero dark"><div class="wrap hero-grid"><div><p class="eyebrow">A community in support</p><h1>Support 911 Clock for Every Classroom</h1><p class="lede">A browser-based classroom clock, visual timer and emergency-alert controls.</p><a class="button" href="https://gofund.me/fc2f4280f">Support the Campaign ↗</a><p class="small">{relationship}</p></div><figure class="hero-media"><div class="orbit" aria-hidden="true"></div><img src="/images/news/911clock-campaign-update-multi-user-clock-synchronization-improves.png" alt="Campaign recording of multi-user classroom clock synchronization"/><figcaption>Classroom tools. Connected controls.<br/>A view from the campaign’s remote testing.</figcaption></figure></div></section>
-<section class="wrap section"><div class="section-heading"><p class="eyebrow">01 / The classroom connection</p><h2>One clock.<br/>A shared view.</h2></div><div class="split"><p class="lede">The classroom clock brings together time displays, a countdown timer and emergency notifications. Remote testing explores how phone-accessible controls and classroom displays work together.</p><div><h3>Testing today. Feedback for what’s next.</h3><p>Live demonstrations have tested QR-code access, multi-user controls and simulated emergency alerts across independently connected devices. Device compatibility, clearer controls and teacher feedback remain areas for further work.</p><a href="/campaign-updates/">Explore the testing updates →</a></div></div><div class="image-grid"><figure><img src="/images/site/6f8443c3aeda386948c419e2bcb6b0c8b208575a4f495edeb3bb1556446901d2.png" alt="Campaign-related image supplied by staff" loading="lazy"/><figcaption>Supporting materials / Campaign image 01</figcaption></figure><figure><img src="/images/site/94844f1a6aa4f1603ac8378c60e35bcbc135b2579344d9e7c8bfcd4c3c3a5461.png" alt="Campaign-related image supplied by staff" loading="lazy"/><figcaption>Supporting materials / Campaign image 02</figcaption></figure></div></section>
-<section id="campaign" class="dark section"><div class="wrap"><div class="split"><div><p class="eyebrow">02 / Campaign & support</p><h2>911 Clock for Every Classroom</h2><p>{relationship}</p></div><div><h3>Follow the progress. Support the next step.</h3><p>View the campaign details and available contribution options in the embedded fundraiser below.</p><p>Testing updates document demonstrated features and proposed next steps separately. Current fundraiser information is available directly below.</p><a class="button" href="https://gofund.me/fc2f4280f">Support the Campaign ↗</a></div></div><div class="embed"><iframe src="https://iframe.wwds.co/?campId=14555" title={relationship} loading="lazy" allow="payment"></iframe></div><div class="actions"><a href="https://gofund.me/fc2f4280f">Open Fundraiser ↗</a><a href="https://iframe.wwds.co/?campId=14555">Open Clock ↗</a></div></div></section>
-<section class="wrap section"><div class="section-heading"><div><p class="eyebrow">03 / Latest stories</p><h2>Campaign Updates</h2><p>Follow testing, milestones, and other news from the campaign.</p></div><div>{collections.map(c => <a href={c.path}>View all {c.title} →</a>)}</div></div><div class="story-list">{updates.slice(0,3).map(s => <article><a class="story-link" href={`${prefix}${s.slug}/`}>{s.image && s.image !== '/images/news/placeholder.jpg' && <img src={s.image} alt="" loading="lazy"/>}<div><time datetime={s.date}>{s.date}</time><h3>{s.title}</h3>{(s.excerpt || s.subheadline) && <p>{s.excerpt || s.subheadline}</p>}<span>Read update →</span></div></a></article>)}</div></section>
-<section class="video-section section"><div class="wrap"><p class="eyebrow">04 / Supporting video</p><h2>Watch the videos</h2><div class="video-list">{videos.map((id,i) => <figure><div class="embed"><iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={`Supporting campaign video ${i+1} on YouTube`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><h3>Supporting campaign video / 0{i+1}</h3><p>{i === 0 ? 'The first supporting recording supplied with the campaign.' : 'An additional supporting recording supplied with the campaign.'}</p><a href={`https://www.youtube.com/watch?v=${id}`}>Watch the {['first','second','third'][i]} video on YouTube ↗</a></figcaption></figure>)}</div></div></section>
+  <section class="opening dark" aria-labelledby="campaign-title">
+    <div class="wrap">
+      <iframe class="campaign-frame" src="https://iframe.wwds.co/?campId=14555" title="911 Clock for Every Classroom campaign" loading="eager" allow="payment"></iframe>
+      <div class="actions"><a href="https://iframe.wwds.co/?campId=14555">Open Clock ↗</a></div>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">A community in support</p>
+          <h1 id="campaign-title">Support 911 Clock for Every Classroom</h1>
+          <p class="lede">A browser-based classroom clock, visual timer and emergency-alert controls.</p>
+          <a class="button" href="https://gofund.me/fc2f4280f">Support the Campaign ↗</a>
+          <p class="small">{relationship}</p>
+        </div>
+        <figure class="hero-media">
+          <img src="/images/news/911clock-campaign-update-multi-user-clock-synchronization-improves.png" alt="Campaign recording of multi-user classroom clock synchronization" loading="lazy"/>
+          <figcaption>Classroom tools. Connected controls.<br/>A view from the campaign’s remote testing.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="section-heading"><p class="eyebrow">01 / The classroom connection</p><h2>One clock.<br/>A shared view.</h2></div>
+    <div class="split">
+      <p class="lede">The classroom clock brings together time displays, a countdown timer and emergency notifications. Remote testing explores how phone-accessible controls and classroom displays work together.</p>
+      <div><h3>Testing today. Feedback for what’s next.</h3><p>Live demonstrations have tested QR-code access, multi-user controls and simulated emergency alerts across independently connected devices. Device compatibility, clearer controls and teacher feedback remain areas for further work.</p><a href="/campaign-updates/">Explore the testing updates →</a></div>
+    </div>
+    <div class="image-grid">
+      <figure><img src="/images/site/6f8443c3aeda386948c419e2bcb6b0c8b208575a4f495edeb3bb1556446901d2.png" alt="Campaign-related image supplied by staff" loading="lazy"/><figcaption>Supporting materials / Campaign image 01</figcaption></figure>
+      <figure><img src="/images/site/94844f1a6aa4f1603ac8378c60e35bcbc135b2579344d9e7c8bfcd4c3c3a5461.png" alt="Campaign-related image supplied by staff" loading="lazy"/><figcaption>Supporting materials / Campaign image 02</figcaption></figure>
+    </div>
+  </section>
+  <section id="campaign" class="dark section">
+    <div class="wrap">
+      <div class="split">
+        <div><p class="eyebrow">02 / Campaign & support</p><h2>911 Clock for Every Classroom</h2><p>{relationship}</p></div>
+        <div><h3>Follow the progress. Support the next step.</h3><p>View the campaign details and available contribution options in the embedded fundraiser at the top of the page.</p><p>Testing updates document demonstrated features and proposed next steps separately. Current fundraiser information is available through the links below.</p><a class="button" href="https://gofund.me/fc2f4280f">Support the Campaign ↗</a></div>
+      </div>
+      <div class="actions"><a href="https://gofund.me/fc2f4280f">Open Fundraiser ↗</a></div>
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="section-heading">
+      <div><p class="eyebrow">03 / Latest stories</p><h2>Campaign Updates</h2><p>Follow testing, milestones, and other news from the campaign.</p></div>
+      <div>{collections.map(c => <a href={c.path}>View all {c.title} →</a>)}</div>
+    </div>
+    <div class="story-list">
+      {updates.slice(0,3).map(s => <article><a class="story-link" href={`${prefix}${s.slug}/`}>
+        {s.image && s.image !== '/images/news/placeholder.jpg' && <img src={s.image} alt="" loading="lazy"/>}
+        <div><time datetime={s.date}>{s.date}</time><h3>{s.title}</h3>{(s.excerpt || s.subheadline) && <p>{s.excerpt || s.subheadline}</p>}<span>Read update →</span></div>
+      </a></article>)}
+    </div>
+  </section>
+  <section class="video-section section">
+    <div class="wrap">
+      <p class="eyebrow">04 / Supporting video</p><h2>Watch the videos</h2>
+      <div class="video-list">{videos.map((id,i) => <figure>
+        <div class="embed"><iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={`Supporting campaign video ${i+1} on YouTube`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <figcaption><h3>Supporting campaign video / 0{i+1}</h3><p>{i === 0 ? 'The first supporting recording supplied with the campaign.' : 'An additional supporting recording supplied with the campaign.'}</p><a href={`https://www.youtube.com/watch?v=${id}`}>Watch the {['first','second','third'][i]} video on YouTube ↗</a></figcaption>
+      </figure>)}</div>
+    </div>
+  </section>
 </Shell>
+<style>
+  .opening {
+    --gutter: clamp(1.5rem, 3vw, 2.5rem);
+    padding-top: var(--gutter);
+  }
+  .campaign-frame {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: clamp(34rem, 56vw, 44rem);
+    border: 0;
+    background: #111827;
+    outline: 1px solid #ffffff30;
+  }
+  .campaign-frame:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+  }
+  .hero-grid {
+    margin-top: var(--gutter);
+    padding-block: clamp(3rem, 6vw, 5rem);
+    border-top: 1px solid #ffffff30;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+  .opening h1 {
+    font-size: clamp(2.6rem, 5.1vw, 4.8rem);
+    line-height: 1.08;
+    margin-block: .3em;
+  }
+  .opening .eyebrow { margin-top: 0; }
+  .opening .lede { max-width: 36ch; }
+  .opening .small { max-width: 49ch; margin: 1.5rem 0 0; }
+  .hero-media figcaption { color: #dce2ed; }
+  .actions { flex-wrap: wrap; }
+  .story-link:not(:has(img)) { grid-template-columns: 1fr; }
+  .video-list > figure, .split > *, .section-heading > * { min-width: 0; }
+  .embed iframe { display: block; }
+  @media (max-width: 760px) {
+    .opening { --gutter: 1rem; }
+    .campaign-frame {
+      height: 75vh;
+      height: clamp(30rem, calc(100svh - 8.5rem), 46rem);
+    }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); padding-block: 2.5rem; }
+    .opening h1 { font-size: clamp(2rem, 9vw, 3.5rem); }
+    .hero-media { margin: 0; }
+    .actions { gap: .75rem 1.5rem; }
+  }
+</style>
